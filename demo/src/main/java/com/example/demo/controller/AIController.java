@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController("apiAIController")
 @RequestMapping("/api/ai")
-@CrossOrigin(origins = "*") // Para permitir peticiones del frontend
+
 public class AIController {
 
     @Autowired

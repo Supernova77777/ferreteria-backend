@@ -4,6 +4,7 @@ import com.example.demo.model.Usuario;
 import com.example.demo.repository.UsuarioRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,13 +15,14 @@ import java.util.Optional;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     @PostConstruct
     public void init() {
         if (usuarioRepository.count() == 0) {
             Usuario admin = new Usuario();
             admin.setUsername("admin");
-            admin.setPassword("123");
+            admin.setPassword(passwordEncoder.encode("123"));
             admin.setRole("admin");
             admin.setName("Administrador del Sistema");
             usuarioRepository.save(admin);
@@ -35,6 +37,7 @@ public class UsuarioService {
         if (usuarioRepository.findByUsername(usuario.getUsername()).isPresent()) {
             throw new RuntimeException("El nombre de usuario ya existe.");
         }
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
         return usuarioRepository.save(usuario);
     }
 
@@ -49,7 +52,7 @@ public class UsuarioService {
 
         existing.setUsername(usuarioParams.getUsername());
         if (usuarioParams.getPassword() != null && !usuarioParams.getPassword().isEmpty()) {
-            existing.setPassword(usuarioParams.getPassword());
+            existing.setPassword(passwordEncoder.encode(usuarioParams.getPassword()));
         }
         existing.setRole(usuarioParams.getRole());
         existing.setName(usuarioParams.getName());
@@ -64,6 +67,6 @@ public class UsuarioService {
 
     public Optional<Usuario> login(String username, String password) {
         return usuarioRepository.findByUsername(username)
-                .filter(u -> u.getPassword().equals(password));
+                .filter(u -> passwordEncoder.matches(password, u.getPassword()));
     }
 }

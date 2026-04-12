@@ -12,7 +12,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,9 +37,7 @@ public class VentaService {
     public Venta registrarVenta(Venta venta) {
         venta.setDate(LocalDateTime.now());
 
-        // Formato ID Venta (Ej. VTA-000001)
-        long randomNum = (long) (Math.random() * 1000000);
-        venta.setId(String.format("VTA-%06d", randomNum));
+        venta.setId(UUID.randomUUID().toString());
 
         BigDecimal subtotalCalculado = BigDecimal.ZERO;
 
@@ -64,9 +64,9 @@ public class VentaService {
         // pero preferible re-calcular en backend por seguridad.
         venta.setSubtotal(subtotalCalculado);
 
-        // Supongamos 0 IVA por simplicidad de ferreteria o usar un cálculo real:
-        // Si el cliente manda un tax, aquí podriamos recalcularlo.
-        venta.setTotal(venta.getSubtotal().add(venta.getTax()));
+        BigDecimal tax = venta.getTax() != null ? venta.getTax() : BigDecimal.ZERO;
+        venta.setTax(tax);
+        venta.setTotal(venta.getSubtotal().add(tax));
 
         return ventaRepository.save(venta);
     }

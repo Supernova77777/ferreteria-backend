@@ -8,9 +8,8 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/ai")
-@CrossOrigin(origins = "http://localhost:4200")
 @RequiredArgsConstructor
-public class AIController {
+public class StockPredictionController {
 
     private final LinearRegressionAI linearRegressionAI;
 
