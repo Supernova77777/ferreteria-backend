@@ -74,12 +74,19 @@ public class VentaService {
     public List<VentaDashboardDTO> getVentasAgrupadasPorDia() {
         List<Object[]> resultados = ventaRepository.findTotalVentasAgrupadasPorDia();
         return resultados.stream()
-                .map(obj -> new VentaDashboardDTO((String) obj[0], (BigDecimal) obj[1]))
+                .map(obj -> new VentaDashboardDTO(String.valueOf(obj[0]), (BigDecimal) obj[1]))
                 .collect(Collectors.toList());
     }
 
     @Transactional
     public void clearVentas() {
+        for (Venta venta : ventaRepository.findAll()) {
+            for (VentaItem item : venta.getItems()) {
+                Producto p = item.getProduct();
+                p.setStock(p.getStock() + item.getQuantity());
+                productoRepository.save(p);
+            }
+        }
         ventaRepository.deleteAll();
     }
 }

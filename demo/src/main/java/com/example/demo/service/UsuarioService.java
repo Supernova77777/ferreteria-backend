@@ -4,6 +4,7 @@ import com.example.demo.model.Usuario;
 import com.example.demo.repository.UsuarioRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,12 +18,15 @@ public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    @Value("${ADMIN_PASS:AdminFerreteria2026!}")
+    private String adminDefaultPassword;
+
     @PostConstruct
     public void init() {
         if (usuarioRepository.count() == 0) {
             Usuario admin = new Usuario();
             admin.setUsername("admin");
-            admin.setPassword(passwordEncoder.encode("123"));
+            admin.setPassword(passwordEncoder.encode(adminDefaultPassword));
             admin.setRole("admin");
             admin.setName("Administrador del Sistema");
             usuarioRepository.save(admin);

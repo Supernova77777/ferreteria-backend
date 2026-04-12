@@ -8,8 +8,8 @@ import java.util.List;
 
 public interface VentaRepository extends JpaRepository<Venta, String> {
 
-    @Query(value = "SELECT DAYNAME(v.date) AS dia, SUM(v.total) AS total " +
+    @Query(value = "SELECT DATE(v.date) AS dia, SUM(v.total) AS total " +
                    "FROM venta v " +
-                   "GROUP BY DAYNAME(v.date)", nativeQuery = true)
+                   "GROUP BY DATE(v.date) ORDER BY DATE(v.date)", nativeQuery = true)
     List<Object[]> findTotalVentasAgrupadasPorDia();
 }
