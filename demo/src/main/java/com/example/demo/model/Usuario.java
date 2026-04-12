@@ -29,4 +29,7 @@ public class Usuario {
     private String name;
 
     private String phone;
+
+    @Column(name = "sesion_activa", length = 512)
+    private String sesionActiva;
 }

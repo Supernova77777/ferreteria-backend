@@ -68,6 +68,7 @@ public class ProductoService {
         producto.setStock(productoDetalles.getStock());
         producto.setPrice(productoDetalles.getPrice());
         producto.setFechaCompra(productoDetalles.getFechaCompra());
+        producto.setUnidadEntrada(productoDetalles.getUnidadEntrada());
 
         return productoRepository.save(producto);
     }

@@ -24,7 +24,7 @@ public class ProductoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Producto> getProductoById(@PathVariable Long id) {
+    public ResponseEntity<Producto> getProductoById(@PathVariable("id") Long id) {
         return productoService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -45,7 +45,7 @@ public class ProductoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateProducto(@PathVariable Long id, @RequestBody Producto producto) {
+    public ResponseEntity<?> updateProducto(@PathVariable("id") Long id, @RequestBody Producto producto) {
         try {
             return ResponseEntity.ok(productoService.update(id, producto));
         } catch (RuntimeException e) {
@@ -54,7 +54,7 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProducto(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteProducto(@PathVariable("id") Long id) {
         productoService.delete(id);
         return ResponseEntity.noContent().build();
     }

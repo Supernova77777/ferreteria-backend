@@ -33,4 +33,6 @@ public class Producto {
     private BigDecimal price;
 
     private LocalDate fechaCompra;
+
+    private String unidadEntrada;
 }
